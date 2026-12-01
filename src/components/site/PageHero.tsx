@@ -1,5 +1,5 @@
 import Image from "next/image";
-export function PageHero({ eyebrow, title, text, image = "/images/hero/hero.svg", children }: { eyebrow: string; title: string; text?: string; image?: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, text, image = "/images/fotos/moradia-moderna.jpg", children }: { eyebrow: string; title: string; text?: string; image?: string; children?: React.ReactNode }) {
   return (
     <section className="relative isolate flex min-h-[520px] items-end overflow-hidden bg-ink pb-20 pt-40 text-white">
       <Image src={image} alt="" fill priority sizes="100vw" unoptimized={image.endsWith(".svg")} className="-z-10 object-cover opacity-80" />

@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS = {
   heroEyebrow: "O SEU PARCEIRO IMOBILIÁRIO",
   heroTitle: "O seu futuro começa aqui.",
   heroText: "Descubra oportunidades para viver, investir e construir o seu futuro. Encontre o imóvel certo na Matola e em Maputo.",
-  heroImage: "/images/hero/hero.svg",
+  heroImage: "/images/fotos/moradia-moderna.jpg",
   aboutText: "Somos uma empresa moçambicana sediada na Matola, dedicada à compra, venda e aluguer de imóveis. Acreditamos que cada propriedade representa uma oportunidade e que encontrar o espaço certo pode transformar vidas, negócios e investimentos.",
   mission: "Facilitar a compra, venda e aluguer de imóveis, aproximando pessoas e oportunidades através de soluções imobiliárias orientadas pela transparência, profissionalismo e confiança.",
   vision: "Ser uma empresa de referência no sector imobiliário em Moçambique, reconhecida pela qualidade do atendimento, credibilidade, inovação e capacidade de oferecer soluções adaptadas às necessidades do mercado.",

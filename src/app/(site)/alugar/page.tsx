@@ -10,7 +10,7 @@ export default async function Alugar({ searchParams }: { searchParams: Promise<S
   const sp = { ...(await searchParams), tipo: "aluguer" };
   return (
     <>
-      <PageHero eyebrow="Alugar" title="O espaço certo para o seu momento." text="Descubra propriedades para viver, trabalhar e desenvolver os seus projectos, de acordo com as suas necessidades e orçamento." image="/images/about/about-2.svg">
+      <PageHero eyebrow="Alugar" title="O espaço certo para o seu momento." text="Descubra propriedades para viver, trabalhar e desenvolver os seus projectos, de acordo com as suas necessidades e orçamento." image="/images/fotos/casal-casa-nova.jpg">
         <div className="mt-8 flex flex-wrap gap-3"><Link href="/alugar?furnished=1" className="btn-ghost-light">Mobilados</Link><Link href="/alugar?disponibilidade=AVAILABLE" className="btn-ghost-light">Disponíveis agora</Link></div>
       </PageHero>
       <section className="py-20"><div className="container-x"><Catalog sp={sp} path="/alugar" lockTipo /></div></section>

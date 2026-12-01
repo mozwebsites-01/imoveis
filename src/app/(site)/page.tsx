@@ -86,7 +86,7 @@ export default async function HomePage() {
             <Link href="/sobre-nos" className="btn-primary mt-10">Conheça a nossa empresa</Link>
           </Reveal>
           <Reveal delay={0.1} className="relative aspect-[4/5] lg:aspect-[5/6]">
-            <Image src="/images/about/about.svg" alt="Arquitectura contemporânea (imagem ilustrativa)" fill sizes="(max-width:1024px) 100vw, 50vw" unoptimized className="object-cover" />
+            <Image src="/images/fotos/entrega-chaves.jpg" alt="Arquitectura contemporânea (imagem ilustrativa)" fill sizes="(max-width:1024px) 100vw, 50vw" unoptimized className="object-cover" />
             <p className="absolute -bottom-6 -left-6 hidden bg-brand px-8 py-6 font-serif text-xl italic text-white md:block">{s.slogan}</p>
           </Reveal>
         </div>
@@ -185,7 +185,7 @@ export default async function HomePage() {
 
       {/* J. Submissão */}
       <section className="relative isolate overflow-hidden bg-brand py-24 text-white md:py-32">
-        <Image src="/images/about/about-2.svg" alt="" fill sizes="100vw" unoptimized className="-z-10 object-cover opacity-15 mix-blend-multiply" />
+        <Image src="/images/fotos/casal-casa-nova.jpg" alt="" fill sizes="100vw" unoptimized className="-z-10 object-cover opacity-15 mix-blend-multiply" />
         <div className="container-x grid items-end gap-10 lg:grid-cols-[2fr_1fr]">
           <div>
             <h2 className="text-3xl font-bold uppercase leading-tight md:text-5xl">Tem um imóvel para vender ou alugar?</h2>

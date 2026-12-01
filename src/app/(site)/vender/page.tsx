@@ -11,7 +11,7 @@ export default async function Vender() {
   const wa = waLink(s.whatsapp, waMessages.submit("Matola"));
   return (
     <>
-      <PageHero eyebrow="Vender" title="Dê ao seu imóvel a visibilidade que merece." text="Apresente-nos a sua propriedade. Analisamos cada caso e propomos o caminho mais adequado." image="/images/about/about.svg">
+      <PageHero eyebrow="Vender" title="Dê ao seu imóvel a visibilidade que merece." text="Apresente-nos a sua propriedade. Analisamos cada caso e propomos o caminho mais adequado." image="/images/fotos/entrega-chaves.jpg">
         <div className="mt-8 flex flex-wrap gap-3"><Link href="/submeter-imovel" className="btn-primary h-12">Submeter imóvel</Link>{wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost-light h-12">Falar pelo WhatsApp</a>}</div>
       </PageHero>
       <section className="py-24"><div className="container-x">

@@ -38,7 +38,7 @@ export function Footer({ s }: { s: Settings }) {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-3 py-6 text-xs md:flex-row md:items-center md:justify-between">
-          <p>© {year} {s.companyName}. Todos os direitos reservados.</p>
+          <p>© {year} {s.companyName}. Todos os direitos reservados. · Imagens ilustrativas: <a href="https://www.freepik.com" target="_blank" rel="noopener" className="underline hover:text-white">Freepik</a></p>
           <ul className="flex flex-wrap gap-5">
             <li><Link href="/legal/privacidade" className="hover:text-white">Política de privacidade</Link></li>
             <li><Link href="/legal/termos" className="hover:text-white">Termos e condições</Link></li>

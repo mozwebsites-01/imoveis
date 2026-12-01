@@ -9,7 +9,7 @@ export default async function Sobre() {
   const s = await getSettings();
   return (
     <>
-      <PageHero eyebrow="Sobre Nós" title="Aproximar pessoas, propriedades e oportunidades." image="/images/about/about.svg" />
+      <PageHero eyebrow="Sobre Nós" title="Aproximar pessoas, propriedades e oportunidades." image="/images/fotos/entrega-chaves.jpg" />
       <section className="py-24 md:py-32"><div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr]">
         <div><p className="eyebrow">Quem somos</p><h2 className="mt-3 text-3xl font-bold md:text-5xl">Uma empresa moçambicana, sediada na Matola.</h2></div>
         <Reveal className="space-y-5 text-lg leading-relaxed text-ink/80">
@@ -18,7 +18,7 @@ export default async function Sobre() {
           <p>A nossa proposta é aproximar pessoas, propriedades e oportunidades através de uma abordagem orientada pela transparência, profissionalismo e compreensão das necessidades de cada cliente.</p>
         </Reveal>
       </div></section>
-      <section className="relative h-[60vh] min-h-[380px]"><Image src="/images/about/about-2.svg" alt="Arquitectura residencial (imagem ilustrativa)" fill sizes="100vw" unoptimized className="object-cover" /></section>
+      <section className="relative h-[60vh] min-h-[380px]"><Image src="/images/fotos/casal-casa-nova.jpg" alt="Arquitectura residencial (imagem ilustrativa)" fill sizes="100vw" unoptimized className="object-cover" /></section>
       <section className="py-24 md:py-32"><div className="container-x grid gap-px border border-line bg-line md:grid-cols-3">
         {[["Missão", s.mission], ["Visão", s.vision], ["Propósito", s.purpose]].map(([t, d]) => (
           <Reveal key={t} className="bg-white p-10"><p className="eyebrow">{t}</p><p className="mt-5 font-serif text-xl leading-relaxed">{d}</p></Reveal>

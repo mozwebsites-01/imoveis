@@ -27,3 +27,24 @@ Não apresente fotografias de bancos de imagens como imóveis reais localizados 
 | Ficheiro | Autor | Fonte | Licença | Data |
 |---|---|---|---|---|
 | — | — | — | — | — |
+
+## Fotografias Freepik (licença gratuita, com atribuição) — `public/images/fotos/`
+
+Descarregadas com a conta Premium Freepik do projecto (1 de Dezembro de 2026). São imagens ilustrativas de exemplo,
+repetidas pelo site (hero, secções, categorias, localizações e imóveis de demonstração). Substituir por fotografias reais antes do lançamento.
+
+| Ficheiro | Título no Freepik |
+|---|---|
+| moradia-moderna.jpg | Wide shot of the beautiful architecture of a modern house |
+| entrega-chaves.jpg | Real estate agent handing the house key to a client |
+| casal-casa-nova.jpg | Young couple moving in to new home together |
+| vivenda-piscina.jpg | Modern villa with multiple lights and sun loungers |
+| predio-residencial.jpg | Exterior of modern residential building |
+| cidade.jpg | High angle shot of the buildings under the cloudy sky (Nairobi) |
+| sala.jpg | Beautiful contemporary modern design apartment with natural light |
+| cozinha.jpg | Kitchen and the dining room of a modern apartment |
+| quarto.jpg | Cozy bedroom with comfortable furniture in a modern apartment |
+| piscina.jpg | Swimming Pool |
+
+Atribuição exigida pela licença: "Imagens: Freepik" (ver rodapé). O mapeamento está em `scripts/fotos-map.ts`;
+para aplicar a uma base de dados existente: `npx tsx scripts/apply-fotos.ts`.

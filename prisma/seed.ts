@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { F, CAT_FOTO, locFoto, propFoto } from "../scripts/fotos-map";
 import bcrypt from "bcryptjs";
 import { randomBytes } from "node:crypto";
 const db = new PrismaClient();
@@ -84,10 +85,10 @@ async function main() {
     await db.agent.create({ data: { userId: u.id } });
     console.log(`\nSuperadministrador criado: ${email}\nPalavra-passe inicial: ${pw}\n(altere-a após o primeiro acesso)\n`);
   }
-  for (const [i, [name, s]] of CATEGORIES.entries()) await db.propertyCategory.upsert({ where: { slug: s }, update: {}, create: { name, slug: s, order: i, image: `/images/categories/${s}.svg` } });
+  for (const [i, [name, s]] of CATEGORIES.entries()) await db.propertyCategory.upsert({ where: { slug: s }, update: {}, create: { name, slug: s, order: i, image: CAT_FOTO[s] ? F(CAT_FOTO[s]) : `/images/categories/${s}.svg` } });
   for (const [i, [name, province, city]] of LOCATIONS.entries()) {
     const s = name === "Cidade de Maputo" ? "maputo" : slug(name);
-    await db.propertyLocation.upsert({ where: { slug: s }, update: {}, create: { name, slug: s, province, city, order: i, image: `/images/locations/${s}.svg` } });
+    await db.propertyLocation.upsert({ where: { slug: s }, update: {}, create: { name, slug: s, province, city, order: i, image: locFoto(i) } });
   }
   for (const [key, name, icon] of FEATURES) await db.propertyFeature.upsert({ where: { key }, update: {}, create: { key, name, icon } });
 
@@ -104,7 +105,7 @@ async function main() {
       const n = last + i + 1, reference = `IMO-${String(n).padStart(6, "0")}`;
       const residential = bd > 0;
       const pick = feats.filter((_, k) => (i + k) % 3 === 0 || (!residential && ["parking","security","generator"].includes(feats[k].key)));
-      const imgs = [0, 1, 2, 3].map((k) => `/images/properties/p${((i + k * 5) % 12) + 1}.svg`);
+      const imgs = [0, 1, 2, 3].map((k) => propFoto(((i + k * 5) % 12) + 1));
       await db.property.create({ data: {
         reference, slug: `${slug(title)}-${slug(loc)}-${reference.toLowerCase()}`, isDemo: true,
         title: `${title} — ${loc}`, transaction: tr, status: i % 11 === 7 ? "RESERVED" : "AVAILABLE", published: true, featured: i % 4 === 0,
