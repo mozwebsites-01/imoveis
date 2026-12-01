@@ -32,10 +32,12 @@ export function Header() {
   }, []);
   const [lastPath, setLastPath] = useState(path);
   if (lastPath !== path) { setLastPath(path); setOpen(false); setSearchOpen(false); }
+  useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open]);
   const solid = !HERO_PAGES.includes(path) || scrolled || open;
   const iconCls = cn("relative grid size-10 place-items-center transition-colors", solid ? "text-ink hover:text-brand" : "text-white hover:text-blush");
 
   return (
+    <>
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", solid ? "bg-white/95 backdrop-blur border-b border-line" : "bg-transparent")}>
       <div className={cn("container-x flex items-center gap-6 transition-all", solid ? "h-[72px]" : "h-[92px]")}>
         <Logo light={!solid} className={cn("w-auto transition-all", solid ? "h-10" : "h-12")} />
@@ -87,18 +89,39 @@ export function Header() {
           </div>
         </form>
       )}
-      {/* Menu lateral mobile */}
-      <div className={cn("fixed inset-0 top-[72px] z-40 xl:hidden", open ? "pointer-events-auto" : "pointer-events-none")}>
-        <div className={cn("absolute inset-0 bg-ink/40 transition-opacity", open ? "opacity-100" : "opacity-0")} onClick={() => setOpen(false)} />
-        <nav aria-label="Menu móvel" className={cn("absolute right-0 top-0 h-full w-[86%] max-w-sm overflow-y-auto bg-white p-6 transition-transform duration-300", open ? "translate-x-0" : "translate-x-full")}>
-          <ul className="divide-y divide-line">
-            {NAV.map((n) => <li key={n.href}><Link href={n.href} className="block py-3.5 font-display text-lg font-medium">{n.label}</Link></li>)}
-            <li><Link href="/comparar" className="block py-3.5 font-display text-lg font-medium">Comparar ({cmp.list.length})</Link></li>
-          </ul>
-          <Link href="/vender" className="btn-primary mt-6 w-full">Anunciar imóvel</Link>
-        </nav>
-      </div>
     </header>
+    {/* Menu mobile — fora do header para não ser cortado pelo backdrop-blur */}
+    <div className={cn("fixed inset-0 z-[60] xl:hidden", open ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!open}>
+      <div className={cn("absolute inset-0 bg-ink/50 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")} onClick={() => setOpen(false)} />
+      <nav aria-label="Menu móvel" className={cn("absolute right-0 top-0 flex h-dvh w-full max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-out", open ? "translate-x-0" : "translate-x-full")}>
+        <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line px-6">
+          <Logo className="h-10 w-auto" />
+          <button className="grid size-10 place-items-center text-ink hover:text-brand" aria-label="Fechar menu" onClick={() => setOpen(false)}><X className="size-5" /></button>
+        </div>
+        <div className="flex-1 overflow-y-auto px-6 py-4">
+          <ul className="divide-y divide-line">
+            {NAV.map((n) => {
+              const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+              return (
+                <li key={n.href}>
+                  <Link href={n.href} className={cn("flex items-center justify-between py-4 font-display text-lg font-medium", active ? "text-brand" : "text-ink")}>
+                    {n.label}<ChevronDown className="size-4 -rotate-90 opacity-40" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <Link href="/favoritos" className="flex items-center justify-center gap-2 rounded-lg border border-line py-3 text-sm font-medium"><Heart className="size-4" />Favoritos ({fav.list.length})</Link>
+            <Link href="/comparar" className="flex items-center justify-center gap-2 rounded-lg border border-line py-3 text-sm font-medium"><Scale className="size-4" />Comparar ({cmp.list.length})</Link>
+          </div>
+        </div>
+        <div className="shrink-0 border-t border-line p-6">
+          <Link href="/vender" className="btn-primary w-full">Anunciar imóvel</Link>
+        </div>
+      </nav>
+    </div>
+    </>
   );
 }
 function Badge({ n }: { n: number }) {
