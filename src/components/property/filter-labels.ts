@@ -1,0 +1,1 @@
+export const BOOL_LABELS: Record<string, string> = { furnished: "Mobilado", parking: "Estacionamento", pool: "Piscina", garden: "Jardim", balcony: "Varanda", security: "Segurança", condominio: "Condomínio" };

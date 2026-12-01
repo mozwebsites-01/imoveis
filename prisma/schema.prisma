@@ -1,0 +1,369 @@
+// Base de dados da plataforma Imóveis.
+// Desenvolvimento: SQLite. Produção: mudar provider para "postgresql" e DATABASE_URL.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  key         String       @unique // SUPERADMIN, ADMIN, AGENT, EDITOR (só equipa: o site não tem contas de clientes)
+  name        String
+  users       User[]
+  permissions Permission[]
+}
+
+model Permission {
+  id    String @id @default(cuid())
+  key   String @unique
+  roles Role[]
+}
+
+model User {
+  id            String          @id @default(cuid())
+  name          String
+  email         String          @unique
+  phone         String?
+  passwordHash  String
+  roleId        String
+  role          Role            @relation(fields: [roleId], references: [id])
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  agent         Agent?
+  visits        Visit[]
+  submissions   PropertySubmission[]
+  inquiries     PropertyInquiry[]
+  notifications Notification[]
+  auditLogs     AuditLog[]
+}
+
+model Agent {
+  id         String     @id @default(cuid())
+  userId     String     @unique
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone      String?
+  properties Property[]
+  leads      Lead[]
+  visits     Visit[]
+  tasks      Task[]
+}
+
+model PropertyCategory {
+  id         String             @id @default(cuid())
+  slug       String             @unique
+  name       String
+  image      String?
+  order      Int                @default(0)
+  parentId   String?
+  parent     PropertyCategory?  @relation("Sub", fields: [parentId], references: [id])
+  children   PropertyCategory[] @relation("Sub")
+  properties Property[]
+}
+
+model PropertyLocation {
+  id         String     @id @default(cuid())
+  slug       String     @unique
+  name       String
+  province   String
+  city       String
+  image      String?
+  featured   Boolean    @default(true)
+  order      Int        @default(0)
+  properties Property[]
+}
+
+model PropertyFeature {
+  id         String     @id @default(cuid())
+  key        String     @unique
+  name       String
+  icon       String
+  properties Property[]
+}
+
+model PropertyOwner {
+  id          String               @id @default(cuid())
+  name        String
+  phone       String?
+  email       String?
+  notes       String?
+  documents   String? // caminhos para armazenamento privado (fora de /public)
+  createdAt   DateTime             @default(now())
+  properties  Property[]
+  submissions PropertySubmission[]
+}
+
+model Property {
+  id             String     @id @default(cuid())
+  reference      String     @unique // IMO-000001
+  slug           String     @unique
+  title          String
+  description    String
+  transaction    String // SALE | RENT
+  status         String     @default("DRAFT") // DRAFT AVAILABLE RESERVED NEGOTIATION SOLD RENTED ARCHIVED
+  published      Boolean    @default(false)
+  featured       Boolean    @default(false)
+  isDemo         Boolean    @default(false)
+  price          Decimal?
+  priceOnRequest Boolean    @default(false)
+  categoryId     String
+  category       PropertyCategory @relation(fields: [categoryId], references: [id])
+  locationId     String
+  location       PropertyLocation @relation(fields: [locationId], references: [id])
+  neighborhood   String?
+  address        String?
+  lat            Float?
+  lng            Float?
+  exactLocation  Boolean    @default(false) // só mostrar coordenadas exactas com autorização
+  bedrooms       Int        @default(0)
+  suites         Int        @default(0)
+  bathrooms      Int        @default(0)
+  garage         Int        @default(0)
+  parking        Int        @default(0)
+  area           Float?
+  builtArea      Float?
+  furnished      Boolean    @default(false)
+  condition      String? // NEW GOOD RENOVATE
+  inCondominium  Boolean    @default(false)
+  videoUrl       String?
+  tourUrl        String?
+  floorPlan      String?
+  depositMonths  Int? // aluguer: caução
+  advanceMonths  Int? // aluguer: pagamento antecipado
+  minContract    Int? // aluguer: duração mínima (meses)
+  ownerId        String?
+  owner          PropertyOwner? @relation(fields: [ownerId], references: [id])
+  agentId        String?
+  agent          Agent?     @relation(fields: [agentId], references: [id])
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  images         PropertyImage[]
+  features       PropertyFeature[]
+  priceHistory   PropertyPriceHistory[]
+  inquiries      PropertyInquiry[]
+  offers         PropertyOffer[]
+  visits         Visit[]
+  transactions   Transaction[]
+  leads          Lead[]
+
+  @@index([transaction, status, published])
+  @@index([categoryId])
+  @@index([locationId])
+  @@index([price])
+}
+
+model PropertyImage {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url        String
+  alt        String?
+  order      Int      @default(0)
+}
+
+model PropertyPriceHistory {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  price      Decimal?
+  changedAt  DateTime @default(now())
+}
+
+model PropertySubmission {
+  id            String         @id @default(cuid())
+  goal          String // SELL_SUPPORT | RENT_SUPPORT | COMPANY_BUY
+  ownerName     String
+  phone         String
+  email         String?
+  type          String
+  province      String
+  city          String
+  neighborhood  String?
+  locationText  String?
+  area          Float?
+  bedrooms      Int?
+  bathrooms     Int?
+  askingPrice   Decimal?
+  description   String
+  photos        String? // JSON de caminhos privados
+  documentation String?
+  contactPref   String?
+  status        String         @default("RECEIVED") // RECEIVED REVIEW PENDING_INFO NEGOTIATION APPROVED REJECTED PUBLISHED
+  userId        String?
+  user          User?          @relation(fields: [userId], references: [id])
+  ownerId       String?
+  owner         PropertyOwner? @relation(fields: [ownerId], references: [id])
+  createdAt     DateTime       @default(now())
+}
+
+model PropertyInquiry {
+  id         String    @id @default(cuid())
+  propertyId String?
+  property   Property? @relation(fields: [propertyId], references: [id])
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id])
+  name       String
+  phone      String
+  email      String?
+  message    String
+  kind       String    @default("INFO") // INFO | SEARCH_REQUEST
+  createdAt  DateTime  @default(now())
+}
+
+model PropertyOffer {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id])
+  name       String
+  phone      String
+  email      String?
+  amount     Decimal
+  message    String?
+  status     String   @default("RECEIVED") // RECEIVED ANALYSIS ACCEPTED REJECTED
+  createdAt  DateTime @default(now())
+}
+
+model Visit {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id])
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  agentId    String?
+  agent      Agent?   @relation(fields: [agentId], references: [id])
+  name       String
+  phone      String
+  email      String?
+  date       DateTime // guardado em UTC, apresentado em Africa/Maputo
+  notes      String?
+  internal   String?
+  status     String   @default("PENDING") // PENDING CONFIRMED RESCHEDULED DONE CANCELLED
+  createdAt  DateTime @default(now())
+}
+
+model Lead {
+  id           String         @id @default(cuid())
+  name         String
+  phone        String?
+  email        String?
+  goal         String? // BUY RENT SELL OTHER
+  budget       Decimal?
+  locations    String?
+  propertyType String?
+  stage        String         @default("NEW") // NEW CONTACTED QUALIFIED VISIT NEGOTIATION PROPOSAL WON LOST
+  source       String?
+  propertyId   String?
+  property     Property?      @relation(fields: [propertyId], references: [id])
+  agentId      String?
+  agent        Agent?         @relation(fields: [agentId], references: [id])
+  nextFollowUp DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  activities   LeadActivity[]
+  notes        LeadNote[]
+  tasks        Task[]
+
+  @@index([stage])
+}
+
+model LeadActivity {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type      String
+  summary   String
+  createdAt DateTime @default(now())
+}
+
+model LeadNote {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model Task {
+  id        String    @id @default(cuid())
+  title     String
+  due       DateTime?
+  done      Boolean   @default(false)
+  leadId    String?
+  lead      Lead?     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  agentId   String?
+  agent     Agent?    @relation(fields: [agentId], references: [id])
+  createdAt DateTime  @default(now())
+}
+
+model Transaction {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id])
+  kind       String // SALE | RENT
+  amount     Decimal
+  date       DateTime
+  notes      String?
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  body      String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  email     String?
+  subject   String
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  consent   Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model SiteSetting {
+  key   String @id
+  value String
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String?
+  private   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  createdAt DateTime @default(now())
+}
