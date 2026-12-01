@@ -7,7 +7,19 @@ const pages = new Set(["/"]), queue = ["/"], assets = new Set();
 const out = (p) => path.join(OUT, decodeURIComponent(p));
 const pre = (u) => BASE + u;
 
-const MENU_JS = `<script>
+const MENU_JS = `<style>
+header.is-solid{background:rgba(255,255,255,.95)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+header.is-solid nav a,header.is-solid button{color:#202020!important}
+header.is-solid nav a:hover,header.is-solid button:hover{color:#C94B49!important}
+header.is-solid a.btn{background:#C94B49!important;color:#fff!important}
+header.is-solid > div{height:72px!important}
+header.is-solid img[src*="logo"]{height:2.5rem!important}
+</style>
+<script>
+(function(){var h=document.querySelector("header");if(!h||!h.classList.contains("bg-transparent"))return;var l=h.querySelector("img[src*=logo-light]");var L=l&&l.getAttribute("src");
+function u(){var on=window.scrollY>40;h.classList.toggle("is-solid",on);if(l)l.setAttribute("src",on?L.replace("logo-light","logo"):L);}
+u();window.addEventListener("scroll",u,{passive:true});})();
+</script><script>
 document.addEventListener("click",function(e){
  var b=e.target.closest('[aria-label="Abrir menu"],[aria-label="Fechar menu"]');
  var d=document.querySelector('nav[aria-label="Menu móvel"]'); if(!d)return; var w=d.parentElement, o=w.firstElementChild;
